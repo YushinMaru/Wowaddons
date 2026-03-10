@@ -1,0 +1,10 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file='Core.lua' />
+
+  <Script file='DamageMeter.lua' />
+  <Script file='WindTools.lua' />
+
+  <Include file='Details\Details.xml' />
+  <Include file='CooldownManager\CooldownManager.xml' />
+  <Include file='GameMenu\GameMenu.xml' />
+</Ui>

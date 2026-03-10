@@ -1,0 +1,11 @@
+------------------------------------------------------------------------
+r416 | ileclerk | 2026-02-21 17:39:29 +0000 (Sat, 21 Feb 2026) | 1 line
+Changed paths:
+   M /trunk/Frames/MI2_Config.xml
+   M /trunk/Localization/localization.en.lua
+   M /trunk/MI2_Config.lua
+   M /trunk/MI2_Health.lua
+
+Disable Health/Mana for Midnight - all lookups are returned as secrets with the latest update.
+------------------------------------------------------------------------
+

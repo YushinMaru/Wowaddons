@@ -1,0 +1,8 @@
+## Interface: 11500         ## (Change to your current Classic interface version)
+## Title: Hardcore Stats
+## Author: You
+## Version: 0.1
+## Notes: Simple Hardcore stats display (level, lowest HP, kills, etc.)
+## SavedVariables: HardcoreStatsDB
+
+HardcoreStats.lua

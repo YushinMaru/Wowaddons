@@ -1,0 +1,112 @@
+# Changelog
+
+All notable changes to Deathlog will be documented in this file.
+
+## [0.4.0] - 2026-02-22
+
+### Bug Fixes
+- Fixed inverted right-click menu conditions — Block User, Whisper Player, and Check Spoof now actually trigger when the option is available (affected both minilog and main search log)
+
+### Improvements
+- Zone and Instance filter dropdowns now skip the expansion submenu layer when only one expansion is present, reducing unnecessary clicks on single-expansion realms
+- CTA widget uses `SOURCE` enum constants instead of raw string keys
+- Removed unused `cta_threshold` setting reference from the CTA widget
+- Minor cleanup: suppressed unused loop variable warning in entry counter init
+- Updated precomputed stats for Vanilla and TBC with latest death data
+
+### DeathNotificationLib V4
+- Added Feign Death guard — Hunters using Feign Death are no longer falsely reported as dead in party/raid death detection
+- Sync entry processing is now batched (8 entries per tick) to prevent frame spikes from large `E$` bursts
+- Watermark broadcast timing jittered (10–40 s initial delay, ±20 % ongoing variance) to avoid client phase-locking
+
+---
+
+## [0.3.0] - 2026-02-21
+
+### New: Smarter Death Detection & Enrichment
+- **Automatic `/who` enrichment** — Blizzard's death messages only include the player's name; Deathlog now runs a background `/who` lookup to fill in level, class, race, and guild automatically
+- **Party/raid death reporting** — deaths of your group members are captured and broadcast with full details, even if they don't have Deathlog installed
+- **Universal death broadcast parser** — a single `BlizzardParser` built from Blizzard's own `HARDCORE_CAUSEOFDEATH_*` globals replaces the old hand-written per-locale parsers, supporting all 11 client languages out of the box (including positional format arguments and known Blizzard typos)
+
+### New: Background Database Sync
+- Automatically exchange death entries with other Deathlog users over a dedicated addon channel — no setup required
+- Configurable sync window, interval, cooldown, and max entries per session
+- New settings panel: Interface → AddOns → Deathlog → Database Sync
+
+### New: Playtime Tracking
+- Your total `/played` time is now recorded in every death report
+- Displayed in the minilog, search log, tooltips, and death alerts
+- New `<playtime>` substitution tag for death alert messages (e.g., "died after 2d 14h 32m")
+- Tooltip toggle: show or hide playtime (enabled by default)
+- **Privacy opt-out**: disable "Include playtime in death report" in settings
+- Compatible with HardcoreTBC addon's playtime data
+
+### New: Death Alert Overhaul
+- **Group syntax** for context-aware messages:
+  - `(...)` relaxed group — shown if at least one tag inside has a value
+  - `[...]` strict group — shown only if **all** tags inside have values
+  - Example: `<name>( the <race> <class>)[ of <guild>] has been slain by <source>[ at lvl <level>][ in <zone>].`
+- New `<guild>` substitution tag — works in all message types
+- **Real-time input validation** — detects unknown tags, unbalanced groups, nested groups, and empty groups with clear error messages
+- All 9 locales updated with new group-syntax default messages
+
+### New: Data Contribution Prompt
+- One-time popup when you've collected a large database, asking you to share your data
+- Persistent banner in the main menu shows your entry count with contact info
+
+### Improvements
+- Hardcore status info button in the main menu — shows your tracking state, supported realms, and detected addons
+- Server filter dropdown in the search log now actually filters results
+- Right-click menu options properly disabled when not applicable (e.g., "Show death location" grayed out without location data)
+- Minimap button saves its position correctly across reloads
+- Creature ranking tooltip no longer incorrectly fires on player units
+- Corpse tooltip now uses Blizzard's `CORPSE_TOOLTIP` global instead of per-locale word tables
+- PvP killer name captured and stored in `extra_data` for Blizzard-sourced deaths
+- Duplicate entries merged using quality-aware logic — higher-quality reports (self > peer > Blizzard) take priority, unique fields from both are preserved
+- Removed 8 development-only SavedVariables, reducing disk and memory usage
+- Settings panel reordered: Report Widget now appears last
+- Modular DeathNotificationLib architecture (split into focused modules)
+- Updated precomputed stats with latest death data
+- Expansion filter for instance grid (TBC only)
+
+### Bug Fixes
+- Fixed missing heatmap overlays for TBC zones
+- Removed global override that broke Blizzard's `CHAT_CHANNEL_PASSWORD` popup for other addons
+- Raid warning removal for Hardcore deaths now only matches the expected format, avoiding interference with other addons
+- Shaman class color on Classic realms correctly set to 0, 112, 221 without overriding `RAID_CLASS_COLORS` globally
+
+---
+
+## [0.2.0] - 2026-02-06
+
+### New: TBC Anniversary / Soul of Iron Support
+- Full support for **Burning Crusade Anniversary** realms
+- Detects Soul of Iron buff and Tarnished Soul debuff automatically
+- All TBC dungeons, raids, and Outland zones included
+- Your hardcore status is saved between sessions
+
+### New: Death Report Widget
+- When a nearby player loses their Soul of Iron, a popup appears
+- Click to help report their death - works even if they don't have Deathlog!
+- Draggable widget with configurable timeout
+- Help build the community death database by reporting deaths you witness
+
+### New: Continental Map Views
+- View combined heatmap and death stats for **Azeroth**, **Kalimdor**, **Eastern Kingdoms**, or **Outland**
+- Great for seeing the bigger picture of where deaths occur
+
+### Improvements
+- Zone and Instance dropdowns now organized by expansion (Classic / TBC submenus)
+- Scrollable instance selection grid (supports all 50+ instances)
+- Improved pagination: shows "Page X / Y" format
+- "Whisper player" option added to death log right-click menu
+- Environmental deaths (Falling, Drowning, Lava, etc.) now show proper icons in creature stats
+- Warning message when playing on an unsupported realm
+
+### Bug Fixes
+- Min/Max level filters in search now work correctly
+- Watch list "Remove" button actually removes entries now
+- Fixed heatmap positioning for TBC zones
+- Fixed creature highlighting on continental maps
+- Search results reset to page 1 when applying filters
+- Various UI fixes for empty rows and tooltips
